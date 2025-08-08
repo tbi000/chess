@@ -1,0 +1,53 @@
+:root{
+  --bg1:#8B0000;
+  --bg2:#2d0700;
+  --panel: rgba(0,0,0,0.35);
+  --gold: #ffd27a;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+body{
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  display:flex; align-items:center; justify-content:center; padding:18px;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  width:100%; max-width:980px; color:#fff;
+  display:flex; gap:18px; align-items:flex-start;
+}
+.board-wrap{
+  background:var(--panel); padding:14px; border-radius:14px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  flex-shrink:0;
+}
+.title{font-size:20px;margin:0 0 8px 0;color:var(--gold);}
+.subtitle{margin:0 0 14px 0;color:#ffe9d2;font-size:13px;}
+.board{
+  display:grid; grid-template-columns: repeat(8, 64px); grid-template-rows: repeat(8,64px);
+  gap:0; border-radius:8px; overflow:hidden; border:6px solid rgba(255,160,60,0.10);
+}
+.sq{
+  width:64px; height:64px; display:flex; align-items:center; justify-content:center; position:relative;
+  box-sizing:border-box; user-select:none; -webkit-user-select:none;
+}
+.sq.light{ background: rgba(255,244,230,0.95); }
+.sq.dark{ background: rgba(120,30,20,0.95); }
+.sq.highlight{ outline: 3px solid rgba(255,215,0,0.95); }
+.sq.selected{ box-shadow: inset 0 0 0 3px rgba(255,255,0,0.12); }
+img.piece{ width:56px; height:56px; image-rendering: pixelated; pointer-events:none; }
+.controls{ margin-top:12px; display:flex; gap:8px; align-items:center; }
+button{
+  background: linear-gradient(180deg,#ffb347,#ff6f3c); border: none; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer;
+}
+.side-panel{
+  width:320px; background: rgba(255,255,255,0.03); padding:14px; border-radius:12px; color:#fff8f0;
+  font-size:14px;
+}
+.moves{ background: rgba(0,0,0,0.35); padding:8px; border-radius:8px; height:200px; overflow:auto;color:#fff8e1;font-family:monospace;font-size:13px;}
+.mapping ul{ margin:6px 0 0 18px; padding:0; }
+.mapping li{ margin-bottom:6px; }
+.hint{font-size:13px;color:#ffe8cf;margin-top:10px;}
+@media(max-width:880px){
+  .app{ flex-direction:column; align-items:center; }
+  .side-panel{ width:100%; max-width:420px; }
+  .board{ transform: scale(0.92); transform-origin:top left; }
+}
